@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= brand %> - Landing</title>
+  <link rel="stylesheet" href="/style/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <main class="page">
+    <section class="card">
+      <header class="nav">
+        <div class="logo">
+          <span class="logo-dot"></span>
+          <span><%= brand %></span>
+        </div>
+
+        <nav class="links">
+          <a href="#">Products</a>
+          <a href="#">Solutions</a>
+          <a href="#">Pricing</a>
+          <a href="#">Blog</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="ghost" href="#">Login</a>
+          <a class="pill" href="#">Sign up</a>
+        </div>
+      </header>
+
+      <div class="hero">
+        <div class="copy">
+          <h1>
+            Unlock Top<br />
+            Marketing Talent<br />
+            You Thought Was<br />
+            Out of Reach —<br />
+            Now Just One<br />
+            Click Away!
+          </h1>
+
+          <p class="sub">
+            Find pre-vetted specialists, manage hiring, and scale your team fast.
+          </p>
+
+          <div class="cta">
+  <a class="btn primary" href="#">
+    <i class="fa-solid fa-arrow-right"></i>
+    Get started
+  </a>
+
+  <a class="btn secondary" href="#">
+    <i class="fa-solid fa-play"></i>
+    Watch demo
+  </a>
+</div>
+
+          <div class="brands">
+            <span class="brand-chip">Clearwave</span>
+            <span class="brand-chip">StartGrow</span>
+            <span class="brand-chip">Luma</span>
+            <span class="brand-chip">ProSign</span>
+            <span class="brand-chip">Voxlab</span>
+          </div>
+        </div>
+
+        <div class="art">
+          <div class="orbit">
+            <div class="orbit-ring"></div>
+          <div class="center">
+  <div class="center-badge">
+
+    <!-- Profile Image -->
+    <img src="/images/1.png" alt="Profile" class="profile-pic">
+
+    <div class="big"><%= stats %></div>
+    <div class="small">talent pool</div>
+  </div>
+</div>
+
+<div class="node n1" title="Strategy">
+  <span class="node-dot"></span>
+  <i class="fa-solid fa-chart-line node-icon"></i>
+</div>
+
+<div class="node n2" title="Design">
+  <span class="node-dot"></span>
+  <i class="fa-solid fa-palette node-icon"></i>
+</div>
+
+<div class="node n3" title="Growth">
+  <span class="node-dot"></span>
+  <i class="fa-solid fa-rocket node-icon"></i>
+</div>
+
+<div class="node n4" title="Ads">
+  <span class="node-dot"></span>
+  <i class="fa-solid fa-bullhorn node-icon"></i>
+</div>
+
+<div class="node n5" title="SEO">
+  <span class="node-dot"></span>
+  <i class="fa-solid fa-magnifying-glass node-icon"></i>
+</div>        </div>
+  <script>
+const card = document.querySelector('.card');
+
+card.addEventListener('mousemove', (e) => {
+  const rect = card.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+
+  const centerX = rect.width / 2;
+  const centerY = rect.height / 2;
+
+  const rotateX = (y - centerY) / 25;
+  const rotateY = (centerX - x) / 25;
+
+  card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+});
+
+card.addEventListener('mouseleave', () => {
+  card.style.transform = `rotateX(0deg) rotateY(0deg)`;
+});
+</script>    </div>
+    </section>
+  </main>
+  
+</body>
+</html>
